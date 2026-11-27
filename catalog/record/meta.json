@@ -1,0 +1,30 @@
+{
+  "name": "record",
+  "description": "Portrait; debate transcript: wide margin column for headings, numbered lines.",
+  "source": "sources/record.typ",
+  "original": {
+    "ink": "#1A1503",
+    "brand": "#593E24",
+    "gold": "#734C10",
+    "slate": "#6E6A5E",
+    "steel": "#D9C9A8",
+    "tan": "#B89A6A",
+    "paper": "#F9F2D9",
+    "coral": "#F49E86",
+    "electric": "#EE6D49",
+    "mist": "#E9DDBF",
+    "frost": "#F0E6C8",
+    "card": "#FDF9EC"
+  },
+  "mapping": {
+    "ink": "ink",
+    "brand": "brand",
+    "gold": "gold",
+    "slate": "slate",
+    "steel": "steel",
+    "tan": "tan",
+    "paper": "paper",
+    "coral": "coral",
+    "electric": "electric"
+  }
+}

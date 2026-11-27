@@ -1,0 +1,34 @@
+{
+  "name": "bands",
+  "description": "Portrait; no cards: hairline rules, full-bleed colour bands and a tier ledger.",
+  "source": "sources/bands.typ",
+  "original": {
+    "ink": "#1A1503",
+    "brand": "#593E24",
+    "gold": "#734C10",
+    "slate": "#6E6A5E",
+    "steel": "#D9C9A8",
+    "mist": "#E8DDBF",
+    "frost": "#EFE6C8",
+    "paper": "#F9F2D9",
+    "card": "#FDF9EC",
+    "coral": "#F49E86",
+    "electric": "#EE6D49",
+    "tan": "#B99A6A"
+  },
+  "mapping": {
+    "ink": "ink",
+    "brand": "brand",
+    "navy": "gold",
+    "navy7": "gold",
+    "slate": "slate",
+    "steel": "steel",
+    "mist": "mist",
+    "frost": "frost",
+    "paper": "paper",
+    "card": "card",
+    "coral": "coral",
+    "sky": "coral",
+    "electric": "electric"
+  }
+}

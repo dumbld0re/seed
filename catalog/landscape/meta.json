@@ -1,0 +1,33 @@
+{
+  "name": "landscape",
+  "description": "Landscape A4 with index tabs down the right edge; image and graphic placeholders.",
+  "source": "sources/landscape.typ",
+  "original": {
+    "ink": "#1A1503",
+    "brand": "#593E24",
+    "gold": "#734C10",
+    "slate": "#6E6A5E",
+    "steel": "#D9C9A8",
+    "tan": "#B89A6A",
+    "mist": "#E8DDBF",
+    "frost": "#EFE6C8",
+    "paper": "#F9F2D9",
+    "card": "#FDF9EC",
+    "coral": "#F49E86",
+    "electric": "#EE6D49"
+  },
+  "mapping": {
+    "ink": "ink",
+    "brand": "brand",
+    "gold": "gold",
+    "slate": "slate",
+    "steel": "steel",
+    "tan": "tan",
+    "mist": "mist",
+    "frost": "frost",
+    "paper": "paper",
+    "card": "card",
+    "coral": "coral",
+    "electric": "electric"
+  }
+}

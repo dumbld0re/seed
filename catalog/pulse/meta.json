@@ -1,0 +1,32 @@
+{
+  "name": "pulse",
+  "description": "Portrait; clean system layout: card grid, stat rows, outcome panels.",
+  "source": "sources/pulse.typ",
+  "original": {
+    "ink": "#0E1A2E",
+    "brand": "#1F3557",
+    "gold": "#2D4468",
+    "slate": "#566F8F",
+    "tan": "#8EA3BE",
+    "mist": "#C9D5E4",
+    "frost": "#E3E9F1",
+    "paper": "#EEF2F7",
+    "card": "#FBFCFE",
+    "coral": "#8FB4E3",
+    "electric": "#3C66C4",
+    "steel": "#BBCCE6"
+  },
+  "mapping": {
+    "ink": "ink",
+    "navy": "brand",
+    "navy7": "gold",
+    "slate": "slate",
+    "steel": "tan",
+    "mist": "mist",
+    "frost": "frost",
+    "paper": "paper",
+    "card": "card",
+    "sky": "coral",
+    "electric": "electric"
+  }
+}

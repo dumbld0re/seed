@@ -1,0 +1,5 @@
+site/
+catalog/private/
+catalog/*/.build/
+.serve-*.pid
+__pycache__/

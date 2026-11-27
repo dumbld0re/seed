@@ -1,3 +1,4 @@
+# seed: build output, client templates and local server state stay out of git
 site/
 catalog/private/
 catalog/*/.build/

@@ -2,61 +2,34 @@
 
 ![Four document templates, each in a different colour](docs/hero.webp)
 
-**Pick one colour. Get a finished-looking document.**
+Pick one colour and seed turns it into a full set of matching shades, checks the text stays readable, and sets them into a ready-made Typst template as a PDF. For proposals, project outlines, reports: any document.
 
-seed is a small tool for making good-looking PDFs: proposals, project outlines, reports. You give it one colour, like *teal* or *burgundy*. It works out a whole set of shades that go together: deep ones for covers and headings, soft ones for the pages, and one bright accent. It checks that the text stays easy to read, then pours those colours into a ready-made template and gives you the PDF.
+![One colour in four moods](docs/palette-sheet.png)
 
-No design skills needed, and no fiddling with colour pickers.
+## Templates
 
-## What you get
-
-**A colour set from any colour.** One colour becomes twelve, each with a job: text, headings, page, highlights and so on. Each colour comes in four moods:
-
-- **classic:** balanced
-- **deep:** the darkest darks and the brightest page
-- **paper:** a warm, toned page
-- **soft:** lighter and gentler
-
-![One colour turned into four moods](docs/palette-sheet.png)
-
-**Ready-made templates.** These are documents you fill in rather than design from scratch. There are six to start with:
-
-| Template | What it looks like |
+| | |
 |---|---|
-| **cards** | Portrait. A bold colour cover, with information in tidy rounded boxes. |
-| **bands** | Portrait. Clean lines and wide colour bands across the page. |
-| **record** | Portrait. Headings in a wide side margin, like a printed transcript. |
-| **pulse** | Portrait. Grids of facts and figures, good for numbers-heavy proposals. |
-| **landscape** | Landscape. Index tabs down the edge, like a binder, with boxes marking where your photos and graphics go. |
-| **landscape-text** | The same, for documents without pictures. |
+| **cards** | Portrait. Colour cover, information in rounded boxes. |
+| **bands** | Portrait. Clean lines, wide colour bands. |
+| **record** | Portrait. Headings in a wide side margin. |
+| **pulse** | Portrait. Grids of facts and figures. |
+| **landscape** | Landscape. Index tabs down the edge, boxes for photos and graphics. |
+| **landscape-text** | The same, without pictures. |
 
-![The landscape template in four colours](docs/preview.png)
-
-The sample documents are for **Lumen**, a made-up debate society, so you can see what a finished one looks like. Swap in your own words and logo.
-
-**A gallery in your browser.** Every template in every colour you want to try, side by side, so you can compare before you choose.
+The samples use **Lumen**, a made-up debate society. Swap in your own text and logo.
 
 ## Try it
 
-You need [Python](https://www.python.org/downloads/) (3.10 or newer) and [Typst](https://github.com/typst/typst#installation), the program that turns templates into PDFs. For the browser gallery you also need `pdftoppm`, which comes with Poppler (`brew install poppler` on a Mac, or your Linux package manager).
+Needs [Python](https://www.python.org/downloads/) 3.10+, [Typst](https://github.com/typst/typst#installation) and Poppler (`brew install poppler` on a Mac).
 
-1. **Download seed** (one time):
-   ```sh
-   git clone https://github.com/dumbld0re/seed.git
-   ln -s "$PWD/seed/seed.py" ~/.local/bin/seed
-   ```
-2. **See every template in a colour you like:**
-   ```sh
-   seed view teal
-   ```
-   Your browser opens a gallery. Try several colours at once: `seed view navy,forest,plum`.
-3. **Start a real document:**
-   ```sh
-   seed new landscape navy -o my-proposal
-   ```
-   This creates a `my-proposal` folder with the PDF and the file you edit to change its text. After editing, run `typst compile my-proposal/landscape.typ` to update the PDF.
+```sh
+git clone https://github.com/dumbld0re/seed.git
+ln -s "$PWD/seed/seed.py" ~/.local/bin/seed
 
-Changed your mind about the colour? Run `seed new` again with a different one.
+seed view teal                          # every template in teal, in your browser
+seed new landscape navy -o my-proposal  # a real document: edit my-proposal/landscape.typ
+```
 
 ---
 

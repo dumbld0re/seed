@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stress test for pk. Run: python3 tests/stress.py [--quick]
+"""Stress test for seed. Run: python3 tests/stress.py [--quick]
 
 1. palette sweep: every hue x chroma x lightness x mood x keep -> valid colours, contrast checks pass
 2. inputs: names, short hex, odd spacing, bad values -> clean errors, never a traceback
@@ -12,10 +12,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-import pk  # noqa: E402
+import seed as pk  # noqa: E402
 
 QUICK = "--quick" in sys.argv
-PK = [sys.executable, str(ROOT / "pk.py")]
+PK = [sys.executable, str(ROOT / "seed.py")]
 fails, counts = [], {}
 
 def check(group, ok, msg):
@@ -93,7 +93,7 @@ for good in ("brown", "BROWN", " teal ", "#abc", "abc", "#A1B2C3", "a1b2c3", "#0
     check("input", ok, f"'{good}' should work: {r.stderr.strip()[:120]}")
 for bad in ("notacolour", "#12345", "#GGGGGG", "", "12", "rgb(1,2,3)"):
     r = run("palette", bad)
-    check("input", r.returncode != 0 and "Traceback" not in r.stderr and "pk:" in r.stderr, f"'{bad}' should fail cleanly: rc={r.returncode} {r.stderr.strip()[:120]}")
+    check("input", r.returncode != 0 and "Traceback" not in r.stderr and "seed:" in r.stderr, f"'{bad}' should fail cleanly: rc={r.returncode} {r.stderr.strip()[:120]}")
 for bad in ("neon", "x"):
     r = run("palette", "blue", "--mood", bad)
     check("input", r.returncode != 0 and "Traceback" not in r.stderr, f"mood '{bad}' should fail cleanly")

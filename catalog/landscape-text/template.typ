@@ -1,5 +1,5 @@
 // Landscape proposal: "Binder". A4 landscape, index tabs down the right edge track the section.
-// Set show-images to false for the text-only version (pk catalog keeps both: landscape, landscape-text).
+// Set show-images to false for the text-only version (the seed catalog keeps both: landscape, landscape-text).
 #let show-images = false
 
 #import "palette.typ": *

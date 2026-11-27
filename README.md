@@ -1,28 +1,28 @@
-# proposal-kit
+# seed
 
 ![Landscape template in four generated palettes](docs/preview.png)
 
-`pk` keeps a catalog of Typst document templates and generates a coherent 12-colour palette from a single seed colour.
+`seed` grows a coherent, contrast-checked 12-colour palette from one colour, then sets it into a catalog of Typst document templates.
 
 ## Quick look
 
 ```sh
-pk view teal                              # every template in teal, served + opened in the browser
-pk view brown,blue,green -t landscape     # several colours, chosen templates
-pk view "#2A4BA0" --mood deep --no-open   # build and serve only
+seed view teal                              # every template in teal, served + opened in the browser
+seed view brown,blue,green -t landscape     # several colours, chosen templates
+seed view "#2A4BA0" --mood deep --no-open   # build and serve only
 ```
 
-`pk view` generates the palettes, builds each template in them, writes a gallery with links to each palette sheet, serves it on `0.0.0.0:4831`, and opens `http://<hostname>:4831/`. On the tailnet that is `http://arch:4831/`, so it works from your phone too. If the server is already running it is reused; change the port with `-p`.
+`seed view` generates the palettes, builds each template in them, writes a gallery with links to each palette sheet, serves it on `0.0.0.0:4831`, and opens `http://<hostname>:4831/`. On the tailnet that is `http://arch:4831/`, so it works from your phone too. If the server is already running it is reused; change the port with `-p`.
 
 ## Palettes
 
 ```sh
-pk palette brown                      # swatches + contrast checks in the terminal
-pk palette "#2A4BA0" --all            # all four moods
-pk palette teal --mood deep -f typst -o palette.typ
-pk palette blue --preview blue.html   # HTML sheet: four moods on a mock page
-pk palette navy --accent rust         # pick your own accent hue
-pk palette "#1F3557" --keep           # use the seed exactly as the brand colour
+seed palette brown                      # swatches + contrast checks in the terminal
+seed palette "#2A4BA0" --all            # all four moods
+seed palette teal --mood deep -f typst -o palette.typ
+seed palette blue --preview blue.html   # HTML sheet: four moods on a mock page
+seed palette navy --accent rust         # pick your own accent hue
+seed palette "#1F3557" --keep           # use the seed exactly as the brand colour
 ```
 
 Seeds can be a hex code or a name: brown, espresso, chocolate, caramel, blue, navy, royal, sky, denim, green, forest, sage, olive, emerald, teal, red, burgundy, wine, rust, orange, terracotta, gold, mustard, purple, plum, lavender, pink, grey, charcoal, black, slate.
@@ -36,26 +36,26 @@ Seeds can be a hex code or a name: brown, espresso, chocolate, caramel, blue, na
 | `paper` | toned page | sand |
 | `soft` | lighter, gentler | caramel |
 
-**How it works.** Every palette has 12 roles: ink, brand, gold, slate, steel, tan, mist, frost, paper, card, coral and electric. The names come from the first templates and stay the same whatever hue you generate. Run `pk palette x` to see what each role is used for. Each role has a target lightness for each mood, and a chroma that is a fixed ratio of the brand's chroma, all worked out in OKLCH.
+**How it works.** Every palette has 12 roles: ink, brand, gold, slate, steel, tan, mist, frost, paper, card, coral and electric. The names come from the first templates and stay the same whatever hue you generate. Run `seed palette x` to see what each role is used for. Each role has a target lightness for each mood, and a chroma that is a fixed ratio of the brand's chroma, all worked out in OKLCH.
 
-Warm seeds follow the brown recipe: neutrals drift toward cream and stay rich. Cool seeds follow the navy recipe: tints go almost neutral. Seeds in between blend the two. After generating, `pk` checks the contrast pairs (body text, labels, text and labels on bars, and accents) and nudges any colour that fails.
+Warm seeds follow the brown recipe: neutrals drift toward cream and stay rich. Cool seeds follow the navy recipe: tints go almost neutral. Seeds in between blend the two. After generating, `seed` checks the contrast pairs (body text, labels, text and labels on bars, and accents) and nudges any colour that fails.
 
 ## Templates
 
 ```sh
-pk add path/to/doc.typ --name record -d "One-line description"   # import into the catalog
-pk list
-pk new landscape teal -o ~/Documents/acme/proposal    # copy + recolour + compile
-pk new record -o ./draft                               # original colours
-pk catalog --color brown,blue,green                    # HTML gallery in ./site
+seed add path/to/doc.typ --name record -d "One-line description"   # import into the catalog
+seed list
+seed new landscape teal -o ~/Documents/acme/proposal    # copy + recolour + compile
+seed new record -o ./draft                               # original colours
+seed catalog --color brown,blue,green                    # HTML gallery in ./site
 ```
 
-`pk add` finds a template's `#let name = rgb("#…")` colour lines and maps each one to a role by nearest colour. It also maps aliases such as `navy`, and any hardcoded shade of a palette colour. Those lines are then replaced with `#import "palette.typ": *`, and the images the template references are copied into `catalog/<name>/assets`. Rebuilt with its original colours, a template comes out pixel-identical to the source PDF.
+`seed add` finds a template's `#let name = rgb("#…")` colour lines and maps each one to a role by nearest colour. It also maps aliases such as `navy`, and any hardcoded shade of a palette colour. Those lines are then replaced with `#import "palette.typ": *`, and the images the template references are copied into `catalog/<name>/assets`. Rebuilt with its original colours, a template comes out pixel-identical to the source PDF.
 
 A template can use any role. To recolour a document later, swap its `palette.typ`:
 
 ```sh
-pk palette green -f typst -o ~/Documents/acme/proposal/palette.typ && typst compile …
+seed palette green -f typst -o ~/Documents/acme/proposal/palette.typ && typst compile …
 ```
 
 Needs Python 3.10+, `typst`, and `pdftoppm` (poppler). No pip packages.
@@ -79,11 +79,11 @@ The landscape source lives in `sources/landscape.typ`. Its `show-images` flag sw
 
 ```sh
 sed 's/^#let show-images = true/#let show-images = false/' sources/landscape.typ > sources/landscape-text.typ
-pk add sources/landscape.typ --name landscape --force
-pk add sources/landscape-text.typ --name landscape-text --force
+seed add sources/landscape.typ --name landscape --force
+seed add sources/landscape-text.typ --name landscape-text --force
 ```
 
-**Client work stays private.** `pk add file.typ --private` stores a template in `catalog/private/`. It is git-ignored, so client names, contacts and photos never reach the repo, but it works like any other template in `list`, `new`, `catalog` and `view`.
+**Client work stays private.** `seed add file.typ --private` stores a template in `catalog/private/`. It is git-ignored, so client names, contacts and photos never reach the repo, but it works like any other template in `list`, `new`, `catalog` and `view`.
 
 ## Tests
 
